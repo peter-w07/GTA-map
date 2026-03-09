@@ -1,0 +1,14 @@
+# Files to ignore
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.clouflare/
+wrangler.toml
+package-lock.json
+package.json
+
+# Large map tiles are okay to push for this specific project,
+# but we ignore local OS artifacts.
+*.bak
+*.tmp
