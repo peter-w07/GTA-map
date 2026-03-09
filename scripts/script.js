@@ -22,9 +22,22 @@ CUSTOM_CRS = L.extend({}, L.CRS.Simple, {
 
 // No bounds needed to avoid breaking the simpler map structure
 
-var SateliteStyle = L.tileLayer('mapStyles/styleSatelite/{z}/{x}/{y}.jpg', { minZoom: 0, maxZoom: 8, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V', id: 'SateliteStyle map', }),
-    AtlasStyle = L.tileLayer('mapStyles/styleAtlas/{z}/{x}/{y}.jpg', { minZoom: 0, maxZoom: 5, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V', id: 'styleAtlas map', }),
-    GridStyle = L.tileLayer('mapStyles/styleGrid/{z}/{x}/{y}.png', { minZoom: 0, maxZoom: 5, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V', id: 'styleGrid map', });
+// Custom Gyazo Tile Layer to use external images for map tiles
+const GyazoTileLayer = L.TileLayer.extend({
+    getTileUrl: function (coords) {
+        const styleKey = this.options.id;
+        const key = `${coords.z}/${coords.x}/${coords.y}`;
+        if (TILE_MAPPINGS && TILE_MAPPINGS[styleKey] && TILE_MAPPINGS[styleKey][key]) {
+            return TILE_MAPPINGS[styleKey][key];
+        }
+        // Fallback to empty tile if coordinate not found
+        return (TILE_MAPPINGS && TILE_MAPPINGS[styleKey] && TILE_MAPPINGS[styleKey]['empty']) ? TILE_MAPPINGS[styleKey]['empty'] : '';
+    }
+});
+
+var SateliteStyle = new GyazoTileLayer('', { id: 'satellite', minZoom: 0, maxZoom: 8, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V' }),
+    AtlasStyle = new GyazoTileLayer('', { id: 'atlas', minZoom: 0, maxZoom: 5, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V' }),
+    GridStyle = new GyazoTileLayer('', { id: 'grid', minZoom: 0, maxZoom: 5, noWrap: true, continuousWorld: false, attribution: 'Online map GTA V' });
 
 var BlipGroup = L.layerGroup();
 var Icons = {
