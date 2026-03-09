@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>GTA V Interactive Map</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+        integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+        crossorigin="">
+    <link rel="stylesheet" href="styles/ui.css">
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+        integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+        crossorigin=""></script>
+
+    <!-- Discord / Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta id="og-title" property="og:title" content="GTA V Interactive Map">
+    <meta id="og-desc" property="og:description"
+        content="View and share custom blip collections on the Los Santos map.">
+    <meta property="og:image" content="https://i.imgur.com/your-image-here.png"> <!-- Placeholder for a map preview -->
+    <meta name="theme-color" content="#3b82f6">
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <div class="sidebar">
+        <h1>Los Santos Map</h1>
+
+        <div class="section">
+            <span class="section-title">Collection Info</span>
+            <div class="input-group">
+                <label for="collection-title">Collection Title</label>
+                <input type="text" id="collection-title" placeholder="e.g. Heist Plan A">
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-title">Settings</span>
+            <div class="input-group">
+                <label for="map-style">Map Style</label>
+                <select id="map-style">
+                    <option value="satellite" selected>Satellite</option>
+                    <option value="atlas">Atlas</option>
+                    <option value="grid">Grid</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="rounding">Coordinate Rounding</label>
+                <select id="rounding">
+                    <option value="1">1 Decimal Point</option>
+                    <option value="2" selected>2 Decimal Points</option>
+                    <option value="3">3 Decimal Points</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-title">Add Blip</span>
+            <div class="input-group">
+                <label for="blip-label">Label</label>
+                <input type="text" id="blip-label" placeholder="Enter label...">
+            </div>
+            <div class="input-group">
+                <label for="blip-color">Blip Color</label>
+                <select id="blip-color">
+                    <option value="#ffffff" selected>White</option>
+                    <option value="#ef4444">Red</option>
+                    <option value="#22c55e">Green</option>
+                    <option value="#3b82f6">Blue</option>
+                    <option value="#eab308">Yellow</option>
+                    <option value="#a855f7">Purple</option>
+                    <option value="#f97316">Orange</option>
+                    <option value="#06b6d4">Cyan</option>
+                    <option value="#ec4899">Pink</option>
+                    <option value="#84cc16">Lime</option>
+                    <option value="#14b8a6">Teal</option>
+                    <option value="#6366f1">Indigo</option>
+                    <option value="#f59e0b">Amber</option>
+                    <option value="#f43f5e">Rose</option>
+                    <option value="#78350f">Brown</option>
+                    <option value="#64748b">Slate</option>
+                </select>
+            </div>
+            <div class="button-group">
+                <div class="input-group" style="flex:1">
+                    <label for="blip-y">Y (Latitude)</label>
+                    <input type="number" id="blip-y" placeholder="0">
+                </div>
+                <div class="input-group" style="flex:1">
+                    <label for="blip-x">X (Longitude)</label>
+                    <input type="number" id="blip-x" placeholder="0">
+                </div>
+            </div>
+            <p style="font-size: 0.7rem; color: var(--text-secondary); margin: 0;">Tip: Click on map to auto-fill; drag
+                blips to move</p>
+            <button id="add-blip-btn">Add Blip to Map</button>
+        </div>
+
+        <div class="section">
+            <span class="section-title">Saved Blips</span>
+            <div id="blip-list" class="blip-list">
+                <!-- Blips will be added here -->
+            </div>
+        </div>
+
+        <div class="section">
+            <button id="copy-url-btn" class="secondary">Copy Share URL</button>
+        </div>
+    </div>
+
+    <script src="scripts/script.js"></script>
+</body>
+
+</html>
