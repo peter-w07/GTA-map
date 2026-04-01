@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GTA V Territory Map</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>Los Santos Map</h1>
+            <a href="/admin" class="admin-link" title="Admin Panel">&#9881;</a>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="territories-tab">Territories</button>
+            <button class="tab-btn" data-tab="clips-tab">Clips</button>
+            <button class="tab-btn" data-tab="settings-tab">Settings</button>
+        </div>
+
+        <!-- ─── Territories Tab ─── -->
+        <div id="territories-tab" class="tab-content active">
+            <div class="section">
+                <span class="section-title">New Territory</span>
+
+                <div class="input-group">
+                    <label for="territory-name">Name</label>
+                    <input type="text" id="territory-name" placeholder="e.g. Grove Street">
+                </div>
+
+                <div class="input-group">
+                    <label>Fill Color</label>
+                    <div class="color-row">
+                        <input type="color" id="territory-color" value="#ef4444">
+                        <span class="color-hex" id="territory-color-hex">#ef4444</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        Fill Opacity &nbsp;
+                        <span class="muted" id="opacity-value">0.35</span>
+                    </label>
+                    <input type="range" id="territory-opacity" min="0.05" max="0.9" step="0.05" value="0.35">
+                </div>
+
+                <div class="draw-btns">
+                    <button id="draw-polygon-btn" class="draw-btn">&#9998; Polygon</button>
+                    <button id="draw-rect-btn" class="draw-btn">&#9635; Rectangle</button>
+                </div>
+                <p class="hint">Click a mode then click on the map to draw. Press <kbd>ESC</kbd> or click the button again to cancel.</p>
+            </div>
+
+            <div class="section">
+                <span class="section-title">
+                    Territories
+                    <span class="count-badge" id="territory-count">0</span>
+                </span>
+                <div id="territory-list" class="item-list">
+                    <p class="empty-msg">No territories yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Clips Tab ─── -->
+        <div id="clips-tab" class="tab-content">
+            <div class="section">
+                <span class="section-title">New Clip</span>
+
+                <div class="input-group">
+                    <label for="clip-label">Label</label>
+                    <input type="text" id="clip-label" placeholder="e.g. Heist Drop Point">
+                </div>
+
+                <div class="input-group">
+                    <label for="clip-url">URL (optional)</label>
+                    <input type="url" id="clip-url" placeholder="https://...">
+                </div>
+
+                <div class="input-group">
+                    <label for="clip-icon-type">Icon Type</label>
+                    <select id="clip-icon-type">
+                        <option value="emoji">Emoji / Symbol</option>
+                        <option value="image">Image URL</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="clip-emoji-group">
+                    <label for="clip-emoji">Emoji</label>
+                    <input type="text" id="clip-emoji" placeholder="📍" maxlength="2" value="📍">
+                </div>
+
+                <div class="input-group" id="clip-image-group" style="display:none">
+                    <label for="clip-icon-url">Icon Image URL</label>
+                    <input type="url" id="clip-icon-url" placeholder="https://... or /blips/1.png">
+                </div>
+
+                <div class="input-group">
+                    <label>Marker Color</label>
+                    <div class="color-row">
+                        <input type="color" id="clip-color" value="#3b82f6">
+                        <span class="color-hex" id="clip-color-hex">#3b82f6</span>
+                    </div>
+                </div>
+
+                <button id="place-clip-btn">&#128205; Place Clip on Map</button>
+                <p class="hint" id="clip-hint" style="display:none">Click anywhere on the map to place the clip.</p>
+            </div>
+
+            <div class="section">
+                <span class="section-title">
+                    Clips
+                    <span class="count-badge" id="clip-count">0</span>
+                </span>
+                <div id="clip-list" class="item-list">
+                    <p class="empty-msg">No clips yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Settings Tab ─── -->
+        <div id="settings-tab" class="tab-content">
+            <div class="section">
+                <span class="section-title">Map Style</span>
+                <div class="input-group">
+                    <label for="map-style">Style</label>
+                    <select id="map-style">
+                        <option value="satellite" selected>Satellite</option>
+                        <option value="atlas">Atlas</option>
+                        <option value="grid">Grid</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section">
+                <span class="section-title">Data</span>
+                <div class="btn-stack">
+                    <a href="/api/export" class="btn secondary" download="gta-map-data.json">&#8595; Export JSON</a>
+                    <button id="import-btn" class="secondary">&#8593; Import JSON</button>
+                    <input type="file" id="import-file" accept=".json" style="display:none">
+                </div>
+                <p class="hint">Exports all territories and clips as a single JSON file you can re-import later.</p>
+            </div>
+
+            <div class="section">
+                <a href="/admin" class="btn secondary">&#9881; Admin Panel</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="/js/map.js"></script>
+</body>
+</html>

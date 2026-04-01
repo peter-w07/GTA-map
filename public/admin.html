@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GTA V Map — Admin</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-left">
+                    <a href="/" class="back-link">&#8592; Map</a>
+                    <h1>Admin Panel</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="export-btn" class="btn accent">&#8595; Export JSON</button>
+                    <label class="btn secondary" for="import-file">&#8593; Import JSON</label>
+                    <input type="file" id="import-file" accept=".json" style="display:none">
+                    <button id="clear-btn" class="btn danger">&#128465; Clear All</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num" id="stat-territories">–</div>
+                <div class="stat-label">Territories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-clips">–</div>
+                <div class="stat-label">Clips</div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Territories Panel -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Territories</h2>
+                </div>
+
+                <div id="territories-container">
+                    <p class="empty">Loading…</p>
+                </div>
+            </section>
+
+            <!-- Clips Panel -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Clips</h2>
+                </div>
+
+                <div id="clips-container">
+                    <p class="empty">Loading…</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
